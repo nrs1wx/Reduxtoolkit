@@ -1,9 +1,12 @@
-import { configureStore } from '@reduxjs/toolkit'
-import tasksReducer from '../features/tasks/tasksSlice'
-import taskViewReducer from '../features/tasks/taskViewSlice'
-import projectsReducer from '../features/projects/projectsSlice'
-import workspaceReducer from '../features/workspace/workspaceSlice'
+import { configureStore } from "@reduxjs/toolkit";
+import postsReducer from "../features/posts/postsSlice";
+import postFeedsReducer from "../features/posts/postFeedsSlice";
+import postMutationsReducer from "../features/posts/postMutationsSlice";
 
 export const store = configureStore({
-  reducer: { tasks: tasksReducer, taskView: taskViewReducer, projects: projectsReducer, workspace: workspaceReducer },
-})
+  reducer: {
+    posts: postsReducer,
+    postFeeds: postFeedsReducer,
+    postMutations: postMutationsReducer,
+  },
+});
