@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, createSelector } from '@reduxjs/toolkit'
 import { workspaceApi } from '../../services/workspaceApi'
+import { toDateInputValue } from '../../utils/dates'
 
 export const fetchTasks = createAsyncThunk('tasks/fetchList', async (_, { rejectWithValue }) => {
   try { return await workspaceApi.listTasks() } catch (error) { return rejectWithValue(error.message) }
@@ -49,7 +50,8 @@ export const selectVisibleTasks = createSelector(
       const matchesStatus = filters.status === 'all' || (filters.status === 'open' ? !task.completed : task.completed)
       const matchesProject = filters.projectId === 'all' || task.projectId === filters.projectId
       const matchesPriority = filters.priority === 'all' || task.priority === filters.priority
-      const matchesDate = filters.date === 'all' || (filters.date === 'today' ? task.dueDate === new Date().toISOString().slice(0, 10) : task.dueDate < new Date().toISOString().slice(0, 10))
+      const currentDate = toDateInputValue()
+      const matchesDate = filters.date === 'all' || (filters.date === 'today' ? task.dueDate === currentDate : task.dueDate < currentDate)
       return matchesSearch && matchesStatus && matchesProject && matchesPriority && matchesDate
     }).sort((a, b) => filters.sort === 'date'
       ? (a.dueDate || '').localeCompare(b.dueDate || '') || b.createdAt - a.createdAt

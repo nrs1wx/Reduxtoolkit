@@ -3,8 +3,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { X } from 'lucide-react'
 import { saveTask } from '../features/tasks/tasksSlice'
 import { setToast } from '../features/workspace/workspaceSlice'
+import { toDateInputValue } from '../utils/dates'
 
-const today = new Date().toISOString().slice(0, 10)
+const today = toDateInputValue()
 export default function TaskDialog({ task, onClose }) {
   const dispatch = useDispatch()
   const projects = useSelector(state => state.projects.items)

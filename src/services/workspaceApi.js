@@ -1,3 +1,5 @@
+import { toDateInputValue } from '../utils/dates'
+
 const TASKS_KEY = 'daymark.tasks.v1'
 const PROJECTS_KEY = 'daymark.projects.v1'
 
@@ -7,7 +9,7 @@ const starterProjects = [
   { id: 'p-growth', name: 'Growth & learning', color: '#45a995', icon: '↗', description: 'Invest in the next version of you' },
 ]
 const today = new Date()
-const date = (offset = 0) => { const value = new Date(today); value.setDate(value.getDate() + offset); return value.toISOString().slice(0, 10) }
+const date = (offset = 0) => { const value = new Date(today); value.setDate(value.getDate() + offset); return toDateInputValue(value) }
 const starterTasks = [
   { id: 't-1', title: 'Review launch page with the team', projectId: 'p-product', dueDate: date(), priority: 'high', completed: false, notes: 'Check the mobile layout and final copy.', createdAt: Date.now() - 900000 },
   { id: 't-2', title: 'Send the updated project brief', projectId: 'p-product', dueDate: date(), priority: 'medium', completed: false, notes: '', createdAt: Date.now() - 700000 },
@@ -40,3 +42,4 @@ export const workspaceApi = {
   async listProjects() { await delay(160); const saved = read(PROJECTS_KEY, null); if (!saved) write(PROJECTS_KEY, starterProjects); return read(PROJECTS_KEY, starterProjects) },
   async addProject(project) { const projects = await this.listProjects(); const next = [{ ...project, id: `p-${crypto.randomUUID()}` }, ...projects]; write(PROJECTS_KEY, next); return next[0] },
 }
+
